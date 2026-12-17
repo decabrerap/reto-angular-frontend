@@ -1,0 +1,38 @@
+<td class="cell-logo">
+  @if (showLogo()) {
+    <img
+      class="avatar"
+      [src]="product().logo"
+      [alt]="'Logo de ' + product().name"
+      loading="lazy"
+      (error)="logoFailed.set(true)"
+    />
+  } @else {
+    <span class="avatar avatar-initials" aria-hidden="true">{{ initials() }}</span>
+  }
+</td>
+
+<td class="cell-name">{{ product().name }}</td>
+<td>{{ product().description }}</td>
+<td>{{ product().date_release | date: 'dd/MM/yyyy' }}</td>
+<td>{{ product().date_revision | date: 'dd/MM/yyyy' }}</td>
+
+<td class="cell-actions">
+  <button
+    type="button"
+    class="actions-trigger"
+    [attr.aria-label]="'Acciones de ' + product().name"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="toggleMenu()"
+  >
+    ⋮
+  </button>
+
+  @if (menuOpen()) {
+    <div class="menu" role="menu">
+      <button type="button" role="menuitem" (click)="edit()">Editar</button>
+      <button type="button" role="menuitem" class="danger" (click)="remove()">Eliminar</button>
+    </div>
+  }
+</td>

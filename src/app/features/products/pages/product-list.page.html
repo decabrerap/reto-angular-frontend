@@ -1,0 +1,115 @@
+<section class="page">
+  <div class="toolbar">
+    <label for="search" class="visually-hidden">Buscar productos</label>
+    <input
+      id="search"
+      class="input search"
+      type="search"
+      placeholder="Search..."
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <button type="button" class="btn btn-primary" (click)="goCreate()">Agregar</button>
+  </div>
+
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="col-logo">Logo</th>
+            <th>Nombre del producto</th>
+            <th>
+              Descripción
+              <span class="info" title="Descripción del producto financiero" aria-hidden="true">i</span>
+            </th>
+            <th>
+              Fecha de liberación
+              <span class="info" title="Fecha en que el producto se libera a los clientes" aria-hidden="true">i</span>
+            </th>
+            <th>
+              Fecha de reestructuración
+              <span class="info" title="Fecha de revisión de términos y condiciones" aria-hidden="true">i</span>
+            </th>
+            <th class="col-actions"><span class="visually-hidden">Acciones</span></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @if (loading()) {
+            @for (row of skeletonRows; track row) {
+              <tr class="skeleton-row" aria-hidden="true">
+                <td><span class="skeleton skeleton-avatar"></span></td>
+                <td><span class="skeleton"></span></td>
+                <td><span class="skeleton"></span></td>
+                <td><span class="skeleton"></span></td>
+                <td><span class="skeleton"></span></td>
+                <td></td>
+              </tr>
+            }
+          } @else if (loadError(); as error) {
+            <tr>
+              <td colspan="6" class="state-row state-error">
+                <p>{{ error }}</p>
+                <button type="button" class="btn btn-secondary" (click)="loadProducts()">Reintentar</button>
+              </td>
+            </tr>
+          } @else {
+            @for (product of visibleProducts(); track product.id) {
+              <tr
+                app-product-card
+                [product]="product"
+                (editProduct)="onEdit($event)"
+                (deleteProduct)="onDelete($event)"
+              ></tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="state-row">
+                  {{ query() ? 'No se encontraron productos para "' + query() + '"' : 'No hay productos registrados' }}
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer">
+      <span class="results">{{ filtered().length }} Resultados</span>
+      <label for="page-size" class="visually-hidden">Registros por página</label>
+      <select
+        id="page-size"
+        class="input page-size"
+        (change)="changePageSize($any($event.target).value)"
+      >
+        @for (size of pageSizes; track size) {
+          <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+        }
+      </select>
+    </footer>
+  </div>
+</section>
+
+@if (productToDelete(); as product) {
+  <div class="modal-backdrop" (click)="cancelDelete()">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-title"
+      (click)="$event.stopPropagation()"
+    >
+      <p id="delete-title" class="modal-body">
+        ¿Estás seguro de eliminar el producto {{ product.name }}?
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cancelDelete()" [disabled]="deleting()">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Eliminando...' : 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

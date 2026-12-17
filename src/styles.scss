@@ -1,0 +1,136 @@
+/* Estilos globales: tokens de diseño y componentes base (sin frameworks de UI). */
+
+:root {
+  --color-primary: #ffdd00;
+  --color-primary-hover: #f5d000;
+  --color-primary-disabled: #fdf3a4;
+  --color-brand-dark: #1e2a5a;
+  --color-secondary: #e9ecf3;
+  --color-secondary-hover: #dde1ea;
+  --color-background: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-border: #e3e6ee;
+  --color-input-border: #c9ced8;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-error: #e02424;
+  --radius: 6px;
+  --font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Botones */
+.btn {
+  min-width: 120px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brand-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-primary:disabled {
+  background: var(--color-primary-disabled);
+  color: #9aa1b5;
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-secondary-hover);
+}
+
+/* Campos */
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: 14px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-brand-dark);
+}
+
+.input.is-invalid {
+  border-color: var(--color-error);
+}
+
+.input:disabled {
+  background: #f1f2f5;
+  color: var(--color-text-muted);
+}
+
+/* Skeleton reutilizable */
+.skeleton {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eceef3 25%, #f6f7fa 50%, #eceef3 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

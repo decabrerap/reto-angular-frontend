@@ -1,0 +1,54 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+/* Trazo oscuro dentro del cuadrado amarillo, dibujado solo con CSS */
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 9px;
+  height: 9px;
+  border-top: 4px solid var(--color-brand-dark);
+  border-right: 4px solid var(--color-brand-dark);
+  box-sizing: border-box;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: var(--color-brand-dark);
+}
+
+.app-content {
+  flex: 1;
+  background: var(--color-background);
+}

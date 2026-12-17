@@ -1,0 +1,80 @@
+<section class="form-page">
+  <div class="form-card">
+    <h1 class="form-title">Formulario de Registro</h1>
+
+    @if (loading()) {
+      <div class="form-grid" aria-busy="true" aria-label="Cargando producto">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="field">
+            <span class="skeleton skeleton-label"></span>
+            <span class="skeleton skeleton-input"></span>
+          </div>
+        }
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid">
+          <ng-template #fieldError let-message>
+            @if (message) {
+              <span class="field-error" role="alert">{{ message }}</span>
+            }
+          </ng-template>
+
+          <div class="field">
+            <label for="id">ID</label>
+            <input id="id" class="input" formControlName="id" maxlength="10"
+                   [class.is-invalid]="errorFor('id')" />
+            @if (isPending('id')) {
+              <span class="field-hint">Verificando ID...</span>
+            }
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('id') }" />
+          </div>
+
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" class="input" formControlName="name" maxlength="100"
+                   [class.is-invalid]="errorFor('name')" />
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('name') }" />
+          </div>
+
+          <div class="field">
+            <label for="description">Descripción</label>
+            <input id="description" class="input" formControlName="description" maxlength="200"
+                   [class.is-invalid]="errorFor('description')" />
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('description') }" />
+          </div>
+
+          <div class="field">
+            <label for="logo">Logo</label>
+            <input id="logo" class="input" formControlName="logo" placeholder="https://..."
+                   [class.is-invalid]="errorFor('logo')" />
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('logo') }" />
+          </div>
+
+          <div class="field">
+            <label for="date_release">Fecha Liberación</label>
+            <input id="date_release" class="input" type="date" formControlName="date_release"
+                   [min]="minReleaseDate" [class.is-invalid]="errorFor('date_release')" />
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('date_release') }" />
+          </div>
+
+          <div class="field">
+            <label for="date_revision">Fecha Revisión</label>
+            <input id="date_revision" class="input" type="date" formControlName="date_revision"
+                   [class.is-invalid]="errorFor('date_revision')" />
+            <ng-container *ngTemplateOutlet="fieldError; context: { $implicit: errorFor('date_revision') }" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="reset()" [disabled]="submitting()">
+            Reiniciar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            {{ submitting() ? 'Enviando...' : editing ? 'Guardar' : 'Agregar' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>
